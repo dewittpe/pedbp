@@ -1,8 +1,13 @@
+R         ?= R --vanilla
+RSCRIPT   ?= Rscript --vanilla
+RCMDBATCH ?= R CMD BATCH --vanilla
+
+CRAN     ?= https://cran.rstudio.com
+REPOS    := "options(repos=c(CRAN='$(CRAN)'))"
+
 PKG_ROOT    = .
 PKG_VERSION = $(shell gawk '/^Version:/{print $$2}' $(PKG_ROOT)/DESCRIPTION)
 PKG_NAME    = $(shell gawk '/^Package:/{print $$2}' $(PKG_ROOT)/DESCRIPTION)
-
-CRAN = "https://cran.rstudio.com"
 
 # General Package Dependencies
 SRC       = $(wildcard $(PKG_ROOT)/src/*.cpp)
@@ -78,41 +83,47 @@ SYSDATA_SRCS  = $(PKG_ROOT)/data-raw/cdc2000/bmiagerev.csv\
 all: $(PKG_NAME)_$(PKG_VERSION).tar.gz
 
 $(PKG_NAME)_$(PKG_VERSION).tar.gz: .install_dev_deps.Rout .document.Rout $(VIGNETTES) $(ARTICLES) $(TESTS) $(DATATARGETS) $(SHINYAPPS) $(SRC)
-	R CMD build --md5 $(build-options) $(PKG_ROOT)
+	$(R) CMD build --md5 $(build-options) $(PKG_ROOT)
 
 .install_dev_deps.Rout : $(PKG_ROOT)/DESCRIPTION
-	Rscript --vanilla --quiet -e "options(repo = c('$(CRAN)'))" \
-		-e "if (!require(devtools)) {install.packages('devtools', repo = c('$(CRAN)'))}" \
-		-e "options(warn = 2)" \
-		-e "devtools::install_dev_deps()"
-	touch $@
+	$(RSCRIPT) --quiet -e $(REPOS) \
+	  -e "if (!requireNamespace('pak', quietly=TRUE)) install.packages('pak', repos='$(CRAN)')" \
+	  -e "options(warn=2)" \
+	  -e "pak::local_install_dev_deps(root = '$(PKG_ROOT)')" \
+	  > $@ 2>&1
 
-.document.Rout: $(SRC) $(RFILES) $(DATATARGETS) $(EXAMPLES) $(PKG_ROOT)/DESCRIPTION $(PKG_ROOT)/README.Rmd
-	Rscript --vanilla --quiet -e "options(warn = 2)" \
-		-e "devtools::document('$(PKG_ROOT)')"\
-		-e "knitr::knit('$(PKG_ROOT)/README.Rmd', output = 'README.md')"
-	touch $@
+.document.Rout: $(SRC) $(RFILES) $(DATATARGETS) $(EXAMPLES) $(PKG_ROOT)/DESCRIPTION $(PKG_ROOT)/README.md
+	$(RSCRIPT) --quiet -e "options(warn = 2)" \
+	  -e "if (!requireNamespace('devtools', quietly=TRUE)) install.packages('devtools', repos='$(CRAN)')" \
+		-e "devtools::document('$(PKG_ROOT)')"
+	@touch $@
+
+README.md: README.Rmd
+	$(RSCRIPT) --quiet -e "options(warn = 2)" \
+	  -e "if (!requireNamespace('knitr', quietly=TRUE)) install.packages('knitr', repos='$(CRAN)')" \
+		-e "knitr::knit('$(PKG_ROOT)/$<', output = '$@')"
+
 
 ################################################################################
 # Data Sets
 #
 $(PKG_ROOT)/data/nhlbi_bp_norms.rda : data-raw/nhlbi_bp_norms.R data-raw/nhlbi_bp_norms_boys.csv data-raw/nhlbi_bp_norms_girls.csv
-	R CMD BATCH --vanilla $<
+	$(RCMDBATCH) $<
 
 $(PKG_ROOT)/data/flynn2017.rda : data-raw/flynn2017.R data-raw/flynn2017_bp_boys.dat data-raw/flynn2017_bp_girls.dat
-	R CMD BATCH --vanilla $<
+	$(RCMDBATCH) $<
 
 $(PKG_ROOT)/data/lo2013.rda : data-raw/lo2013.R data-raw/lo2013_bp_weight_height_bmi.txt
-	R CMD BATCH --vanilla $<
+	$(RCMDBATCH) $<
 
 $(PKG_ROOT)/data/gemelli1990.rda : data-raw/gemelli1990.R data-raw/gemelli1990_female.csv data-raw/gemelli1990_male.csv
-	R CMD BATCH --vanilla $<
+	$(RCMDBATCH) $<
 
 $(PKG_ROOT)/data/bp_parameters.rda : data-raw/gaussian_parameters.R R/est_norm.R data/gemelli1990.rda  data/nhlbi_bp_norms.rda data/lo2013.rda data/flynn2017.rda
-	R CMD BATCH --vanilla $<
+	$(RCMDBATCH) $<
 
 $(PKG_ROOT)/R/sysdata.rda : data-raw/sysdata.R $(SYSDATA_SRCS)
-	R CMD BATCH --vanilla $<
+	$(RCMDBATCH) $<
 
 ################################################################################
 # Other Recipes for checking the package, (un)installing, and cleaning the
@@ -134,22 +145,25 @@ covr : covr-report-tests.html covr-report-vignettes.html covr-report-examples.ht
 
 
 check: $(PKG_NAME)_$(PKG_VERSION).tar.gz
-	R CMD check $(PKG_NAME)_$(PKG_VERSION).tar.gz
+	$(R) CMD check $(PKG_NAME)_$(PKG_VERSION).tar.gz
 
 check-as-cran: $(PKG_NAME)_$(PKG_VERSION).tar.gz
-	R CMD check --as-cran $(PKG_NAME)_$(PKG_VERSION).tar.gz
+	$(R) CMD check --as-cran $(PKG_NAME)_$(PKG_VERSION).tar.gz
 
 install: $(PKG_NAME)_$(PKG_VERSION).tar.gz
-	R CMD INSTALL $(PKG_NAME)_$(PKG_VERSION).tar.gz
+	$(R) CMD INSTALL $(PKG_NAME)_$(PKG_VERSION).tar.gz
 
 uninstall :
-	R --vanilla --quiet -e "try(remove.packages('pedalfast.data'), silent = TRUE)"
+	$(R) --quiet -e "try(remove.packages('$(PKG_NAME)'), silent = TRUE)"
 
 shiny: install
-	R --vanilla -e "shiny::runApp(normalizePath(system.file('shinyapps', 'pedbp', package = 'pedbp')), port = 4492)"
+	$(R) -e "shiny::runApp(normalizePath(system.file('shinyapps', 'pedbp', package = 'pedbp')), port = 4492)"
 
 site: $(ARTICLES) $(PKG_NAME)_$(PKG_VERSION).tar.gz
-	R --vanilla -e "pkgdown::build_site()"
+	$(R) --quite \
+	  -e "if (!requireNamespace('pkgdown', quietly=TRUE)) \
+	       install.packages('pkgdown', repos='$(CRAN)')" \
+		-e "pkgdown::build_site()"
 
 clean:
 	$(RM) $(PKG_NAME)_$(PKG_VERSION).tar.gz
