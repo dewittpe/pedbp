@@ -10,7 +10,7 @@ REPOS    := "options(repos=c(CRAN='$(CRAN)'))"
 PKG_ROOT    = .
 PKG_VERSION = $(shell awk '/^Version:/{print $$2}' $(PKG_ROOT)/DESCRIPTION)
 PKG_NAME    = $(shell awk '/^Package:/{print $$2}' $(PKG_ROOT)/DESCRIPTION)
-BOOTSTRAP_R_PACKAGES = pak devtools roxygen2 readxl usethis
+BOOTSTRAP_R_PACKAGES = pak devtools roxygen2 readxl usethis covr
 
 # General Package Dependencies
 SRC       = $(wildcard $(PKG_ROOT)/src/*.cpp)
