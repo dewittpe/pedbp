@@ -53,6 +53,7 @@ bp_chart(
 ## Examples
 
 ``` r
+
 bp_chart(male = 0:1)
 
 bp_chart(male = 1)

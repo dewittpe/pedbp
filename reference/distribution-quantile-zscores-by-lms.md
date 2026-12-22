@@ -57,6 +57,7 @@ curves: the LMS method and penalized likelihood." Statistics in medicine
 ## Examples
 
 ``` r
+
 l <- -0.1600954
 m <-  9.476500305
 s <-  0.11218624

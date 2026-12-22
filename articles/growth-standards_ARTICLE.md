@@ -21,22 +21,26 @@ methods are provided for each.
 ## Method - LMS
 
 All methods use the published LMS parameters to define z-scores,
-percentiles, and quantiles for skewed distributions. L is a $\lambda$
-parameter, the Box-Cox transformation power; $M$ the median value, and
-$S$ a generalized coefficient of variation. For a given percentile or
-z-score, the corresponding physical measurement, $X,$ is defined as
+percentiles, and quantiles for skewed distributions. L is a $`\lambda`$
+parameter, the Box-Cox transformation power; $`M`$ the median value, and
+$`S`$ a generalized coefficient of variation. For a given percentile or
+z-score, the corresponding physical measurement, $`X,`$ is defined as
 
-$$X = \begin{cases}
-{M(1 + \lambda SZ)^{\frac{1}{\lambda}}} & {\lambda \neq 0} \\
-{M\exp(SZ)} & {\lambda = 0.}
-\end{cases}$$
+``` math
+X = \begin{cases}
+   M \left(1 + \lambda S Z \right)^{\frac{1}{\lambda}} & \lambda \neq 0 \\
+   M \exp\left( S Z \right) & \lambda = 0.
+\end{cases}
+```
 
-From this we can get the z-score for a given measurement $X:$
+From this we can get the z-score for a given measurement $`X:`$
 
-$$Z = \begin{cases}
-\frac{\left( \frac{X}{M} \right)^{\lambda} - 1}{\lambda S} & {\lambda \neq 0} \\
-\frac{\log\left( \frac{X}{M} \right)}{S} & {\lambda = 0.}
-\end{cases}$$
+``` math
+ Z = \begin{cases}
+  \frac{\left(\frac{X}{M}\right)^{\lambda} - 1}{\lambda S} & \lambda \neq 0 \\
+  \frac{\log\left(\frac{X}{M}\right) }{ S } & \lambda = 0.
+  \end{cases}
+```
 
 Percentiles are determined using the standard normal distribution of
 z-scores.
@@ -60,6 +64,7 @@ z-scores version.
 The median BMI quantile for a 48 month old female is:
 
 ``` r
+
 q_bmi_for_age(p = 0.5, male = 0, age = 48) # default is CDC
 ## [1] 15.32168
 q_bmi_for_age(p = 0.5, male = 0, age = 48, source = c("CDC", "WHO"))
@@ -70,6 +75,7 @@ A BMI of 17.2 for a 149 month old male is in the following percentiles
 by source:
 
 ``` r
+
 p_bmi_for_age(q = 17.2, male = 1, age = 149, source = c("CDC", "WHO"))
 ## [1] 0.3533024 0.3787698
 ```
@@ -78,6 +84,7 @@ If you would prefer to have the z-score for a BMI of 17.2 for a 149
 month old male is in the following percentiles by source:
 
 ``` r
+
 z_bmi_for_age(q = 17.2, male = 1, age = 149, source = c("CDC", "WHO"))
 ## [1] -0.3764197 -0.3087132
 ```
@@ -106,6 +113,7 @@ Length for age quantiles are found via `q_length_for_age`. For example,
 the median length for a 1.5 year old male, based on CDC data is:
 
 ``` r
+
 q_length_for_age(p = 0.5, age = 1.5 * 12, male = 1, source = "CDC")
 ## [1] 81.44384
 ```
@@ -113,6 +121,7 @@ q_length_for_age(p = 0.5, age = 1.5 * 12, male = 1, source = "CDC")
 A 90 cm long 28 month old female is in the 63th percentile:
 
 ``` r
+
 p_length_for_age(q = 90, age = 28, male = 0, source = "CDC")
 ## [1] 0.628035
 ```
@@ -120,6 +129,7 @@ p_length_for_age(q = 90, age = 28, male = 0, source = "CDC")
 or the equivalent z-score:
 
 ``` r
+
 z_length_for_age(q = 90, age = 28, male = 0, source = "CDC")
 ## [1] 0.3266536
 ```
@@ -130,6 +140,7 @@ Height for age quantiles are found via `q_height_for_age`. For example,
 the median height for a 11 year old male, based on CDC data is:
 
 ``` r
+
 q_height_for_age(p = 0.5, age = 11 * 12, male = 1, source = "CDC")
 ## [1] 143.3107
 ```
@@ -137,6 +148,7 @@ q_height_for_age(p = 0.5, age = 11 * 12, male = 1, source = "CDC")
 A 125 cm tall 108 month old female is in the 10th percentile:
 
 ``` r
+
 p_height_for_age(q = 125, age = 108, male = 0, source = "CDC")
 ## [1] 0.1008541
 ```
@@ -144,6 +156,7 @@ p_height_for_age(q = 125, age = 108, male = 0, source = "CDC")
 or the equivalent z-score:
 
 ``` r
+
 z_height_for_age(q = 125, age = 108, male = 0, source = "CDC")
 ## [1] -1.2767
 ```
@@ -155,13 +168,15 @@ z_height_for_age(q = 125, age = 108, male = 0, source = "CDC")
 Find the 80th quantile for 56 month old females
 
 ``` r
+
 q_weight_for_age(p = 0.80, age = 56, male = 0, source = c("CDC", "WHO"))
-## [1] 19.38674 19.84028
+## [1] 19.38674 19.84733
 ```
 
 The percentiles for 42 kg 9 year old males:
 
 ``` r
+
 p_weight_for_age(q = 42, age = 9 * 12, male = 1, source = c("CDC", "WHO"))
 ## [1] 0.9666286 0.9900309
 z_weight_for_age(q = 42, age = 9 * 12, male = 1, source = c("CDC", "WHO"))
@@ -175,6 +190,7 @@ z_weight_for_age(q = 42, age = 9 * 12, male = 1, source = c("CDC", "WHO"))
 The 60th weight quantile for a 1.2 meter tall male is
 
 ``` r
+
 q_weight_for_height(p = 0.60, male = 1, height = 120, source = "CDC")
 ## [1] 22.4941
 q_weight_for_height(p = 0.60, male = 1, height = 120, source = "WHO")
@@ -184,6 +200,7 @@ q_weight_for_height(p = 0.60, male = 1, height = 120, source = "WHO")
 There are slight differences in the quantiles for length and height
 
 ``` r
+
 q_weight_for_length(p = 0.60, male = 1, length = 97, source = "CDC")
 ## [1] 14.88168
 q_weight_for_height(p = 0.60, male = 1, height = 97, source = "WHO")
@@ -191,6 +208,7 @@ q_weight_for_height(p = 0.60, male = 1, height = 97, source = "WHO")
 ```
 
 ``` r
+
 q_weight_for_length(p = 0.60, male = 1, length = 97, source = "CDC")
 ## [1] 14.88168
 q_weight_for_length(p = 0.60, male = 1, length = 97, source = "WHO")
@@ -200,6 +218,7 @@ q_weight_for_length(p = 0.60, male = 1, length = 97, source = "WHO")
 Percentiles and standard scores for a 14 kg, 88 cm tall/long male
 
 ``` r
+
 p_weight_for_height(q = 14, male = 1, height = 88, source = "CDC")
 ## [1] 0.9003879
 p_weight_for_height(q = 14, male = 1, height = 88, source = "WHO")
@@ -213,6 +232,7 @@ p_weight_for_length(q = 14, male = 1, length = 88, source = "WHO")
 Corresponding standard scores
 
 ``` r
+
 z_weight_for_height(q = 14, male = 1, height = 88, source = "CDC")
 ## [1] 1.283765
 z_weight_for_height(q = 14, male = 1, height = 88, source = "WHO")

@@ -8,13 +8,17 @@ The NHLBI data for blood pressures provided values in percentiles. To
 get a mean and standard deviation that would work well for estimating
 other percentiles and quantiles via a Gaussian distribution we optimized
 for values of the mean and standard deviation such that for the provided
-quantiles $q_{i}$ at the $p_{i}$ percentiles and $X \sim N(\mu,\sigma)$,
+quantiles $`q_i`$ at the $`p_i`$ percentiles and
+$`X \sim N\left(\mu, \sigma\right)`$,
 
-$$\sum\limits_{i}\left( \Pr\left( X \leq q_{i} \right) - p_{i} \right)^{2},$$
+``` math
+ \sum_{i} \left(\Pr(X \leq q_i) - p_i \right)^2, 
+```
 
 was minimized. The NHLBI data is provided to the end user.
 
 ``` r
+
 data(list = "nhlbi_bp_norms", package = "pedbp")
 str(nhlbi_bp_norms)
 ## 'data.frame':    952 obs. of  6 variables:
@@ -29,6 +33,7 @@ str(nhlbi_bp_norms)
 For an example of how we fitted the parameters:
 
 ``` r
+
 d <- nhlbi_bp_norms[nhlbi_bp_norms$age == 144 & nhlbi_bp_norms$height_percentile == 50, ]
 d <- d[d$male == 0, ]
 d
@@ -57,6 +62,7 @@ quantiles are plotted as open dots and the fitted distribution function
 is plotted to show the fit.
 
 ``` r
+
 plot( est_norm(q = d$dbp, p = d$bp_percentile / 100) )
 ```
 
@@ -67,6 +73,7 @@ an example from a set of quantiles and percentiles which are not
 Gaussian.
 
 ``` r
+
 qs <- c(-1.92, 0.05, 0.1, 1.89) * 1.8 + 3.14
 ps <- c(0.025, 0.40, 0.50, 0.975)
 
@@ -79,6 +86,7 @@ w2 <- est_norm(qs, ps, weights = c(1, 2, 2, 1))
 ```
 
 ``` r
+
 gridExtra::grid.arrange(
   plot(w0) + ggplot2::ggtitle(label = "w0", subtitle = paste0("Mean: ", round(w0$par[1], 2), " SD: ", round(w0$par[2], 3)))
   , plot(w1) + ggplot2::ggtitle(label = "w1", subtitle = paste0("Mean: ", round(w1$par[1], 2), " SD: ", round(w1$par[2], 3)))

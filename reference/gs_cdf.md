@@ -74,6 +74,7 @@ a `ggplot` object
 ## Examples
 
 ``` r
+
 # Plot a # 13 year old male with a bmi of 21
 gs_chart(metric = "bmi_for_age", male = 1) +
   ggplot2::geom_point(x = 13 * 12, y = 21)

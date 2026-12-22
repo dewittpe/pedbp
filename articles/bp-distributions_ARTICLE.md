@@ -1,6 +1,7 @@
 # Pediatric Blood Pressure Distributions
 
 ``` r
+
 library(pedbp)
 ```
 
@@ -58,6 +59,7 @@ scale. Arguments named `height_percentile` and displayed percentiles in
 text or plots use percentile points on the 0 to 100 scale.
 
 ``` r
+
 args(p_bp)
 ## function (q_sbp, q_dbp, age, male, height = NA, height_percentile = NA, 
 ##     default_height_percentile = 50, source = getOption("pedbp_bp_source", 
@@ -99,6 +101,7 @@ What percentile for systolic and diastolic blood pressure is 100/60 for
 a 44 month old male with unknown height?
 
 ``` r
+
 p_bp(q_sbp = 100, q_dbp = 60, age = 44, male = 1)
 ## $sbp_p
 ## [1] 0.7700861
@@ -110,6 +113,7 @@ p_bp(q_sbp = 100, q_dbp = 60, age = 44, male = 1)
 Those percentiles would be modified if height was 103 cm:
 
 ``` r
+
 p_bp(q_sbp = 100, q_dbp = 60, age = 44, male = 1, height = 103)
 ## $sbp_p
 ## [1] 0.7434636
@@ -122,6 +126,7 @@ For the age and sex, the height of 103 is approximately the 79th
 percentile.
 
 ``` r
+
 p_height_for_age(103, male = 1, age = 44)
 ## [1] 0.795653
 x <- p_bp(q_sbp = 100, q_dbp = 60, age = 44, male = 1, height_percentile = 80, source = "nhlbi")
@@ -137,6 +142,7 @@ A plotting method to show where the observed blood pressures are on the
 distribution function is also provided.
 
 ``` r
+
 bp_cdf(sbp = 90, dbp = 55, age = 44, male = 1, height = 103, source = "nhlbi")
 ```
 
@@ -146,6 +152,7 @@ Vectors of blood pressures can be used as well. NA values will return
 NA.
 
 ``` r
+
 bps <-
   p_bp(
          q_sbp  = c(100, NA, 90)
@@ -166,6 +173,7 @@ If you want to know which data source was used in computing each of the
 percentile estimates you can look at the `bp_params` attribute:
 
 ``` r
+
 attr(bps, "bp_params")
 ##   source male age sbp_mean   sbp_sd dbp_mean   dbp_sd height_percentile
 ## 1  nhlbi    1  36 93.00921 10.68829 47.00316 11.64362                75
@@ -179,6 +187,7 @@ If you have a percentile value and want to know the associated systolic
 and diastolic blood pressures:
 
 ``` r
+
 q_bp(
        p_sbp = c(0.701, NA, 0.36)
      , p_dbp = c(0.85, 0.99, 0.50)
@@ -200,6 +209,7 @@ the arguments. These methods expected each argument to be length 1 or
 all the same length.
 
 ``` r
+
 eg_data <- read.csv(system.file("example_data", "for_batch.csv", package = "pedbp"))
 eg_data
 ##           pid age_months male height..cm. sbp..mmHg. dbp..mmHg.
@@ -243,6 +253,7 @@ str(bp_percentiles)
 Going from percentiles back to quantiles:
 
 ``` r
+
 q_bp(
        p_sbp  = bp_percentiles$sbp_p
      , p_dbp  = bp_percentiles$dbp_p
@@ -269,6 +280,7 @@ If you have a project with the want/need to use a specific source and
 you’d to use you can set it as an option:
 
 ``` r
+
 options(pedbp_bp_source = "martin2022")  # default
 ```
 
@@ -293,6 +305,7 @@ For example, the estimated percentile for a blood pressure of 92/60 in a
 39.2 month old female in the 95th height percentile are:
 
 ``` r
+
 d <- data.frame(source = c("martin2022", "gemelli1990", "lo2013", "nhlbi", "flynn2017"),
                 p_sbp = NA_real_,
                 p_dbp = NA_real_)
@@ -315,6 +328,7 @@ The estimated 85th quantile SBP/DBP for a 39.2 month old female, who is
 in the 95th height percentile are:
 
 ``` r
+
 d <- data.frame(source = c("martin2022", "gemelli1990", "lo2013", "nhlbi", "flynn2017"),
                 q_sbp = NA_real_,
                 q_dbp = NA_real_)
@@ -348,6 +362,7 @@ will be slightly different from the published values.
 ### Flynn et al.
 
 ``` r
+
 fq <-
   q_bp(
      p_sbp = flynn2017$bp_percentile/100,
@@ -378,6 +393,7 @@ f_bp <-
 All the quantile estimates are within 2 mmHg:
 
 ``` r
+
 summary(f_bp$pedbp_sbp - f_bp$sbp)
 ##      Min.   1st Qu.    Median      Mean   3rd Qu.      Max. 
 ## -1.895796 -0.203214 -0.003978 -0.031863  0.085968  0.749248
@@ -389,6 +405,7 @@ summary(f_bp$pedbp_dbp - f_bp$dbp)
 All the percentiles estimates are within are within 2 percentile points:
 
 ``` r
+
 summary(f_bp$pedbp_sbp_p - f_bp$bp_percentile)
 ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
 ## -0.99754 -0.14851  0.01554  0.02097  0.20186  1.69706
@@ -409,6 +426,7 @@ estimates.
 ### NHLBI/CDC
 
 ``` r
+
 nq <-
   q_bp(
      p_sbp = nhlbi_bp_norms$bp_percentile/100,
@@ -439,6 +457,7 @@ nhlbi_bp <-
 All the quantile estimates are within 2 mmHg:
 
 ``` r
+
 summary(nhlbi_bp$pedbp_sbp - nhlbi_bp$sbp)
 ##      Min.   1st Qu.    Median      Mean   3rd Qu.      Max. 
 ## -1.199728 -0.173883 -0.003333 -0.014070  0.091753  0.817752
@@ -450,6 +469,7 @@ summary(nhlbi_bp$pedbp_dbp - nhlbi_bp$dbp)
 All the percentiles are within 2 percentile points:
 
 ``` r
+
 summary(nhlbi_bp$pedbp_sbp_p - nhlbi_bp$bp_percentile)
 ##      Min.   1st Qu.    Median      Mean   3rd Qu.      Max. 
 ## -0.595528 -0.103685  0.005356  0.004987  0.058757  0.520902
@@ -488,6 +508,7 @@ To you can get blood pressure charts for any combination of inputs using
 `source = 'martin2022'` and height is unknown are:
 
 ``` r
+
 bp_chart(p = c(0.05, 0.1, 0.25, 0.5, 0.75, 0.90, 0.95), source = "martin2022") # default
 ```
 
@@ -496,6 +517,7 @@ bp_chart(p = c(0.05, 0.1, 0.25, 0.5, 0.75, 0.90, 0.95), source = "martin2022") #
 And if height is known (say it is the 25th percentile)
 
 ``` r
+
 bp_chart(p = c(0.05, 0.1, 0.25, 0.5, 0.75, 0.90, 0.95),
          height_percentile = 25,
          source = "martin2022")
@@ -507,24 +529,28 @@ Additionally, charts for each of the specific data sources can be
 generated
 
 ``` r
+
 bp_chart(source = "gemelli1990")
 ```
 
 ![](bp-distributions_ARTICLE_files/figure-html/unnamed-chunk-28-1.png)
 
 ``` r
+
 bp_chart(source = "lo2013")
 ```
 
 ![](bp-distributions_ARTICLE_files/figure-html/unnamed-chunk-28-2.png)
 
 ``` r
+
 bp_chart(source = "nhlbi")
 ```
 
 ![](bp-distributions_ARTICLE_files/figure-html/unnamed-chunk-28-3.png)
 
 ``` r
+
 bp_chart(source = "flynn2017")
 ```
 
@@ -537,6 +563,7 @@ available. After installing the pedbp package and the suggested
 packages, you can run the app locally via
 
 ``` r
+
 shiny::runApp(system.file("shinyapps", "pedbp", package = "pedbp"))
 ```
 
@@ -552,8 +579,7 @@ Guidelines for Cardiovascular Health and Risk Reduction in Children and
 Adolescents: Summary Report.” *Pediatrics* 128 (Supplement_5): S213–56.
 <https://doi.org/10.1542/peds.2009-2107C>.
 
-Flynn, Joseph T, David C Kaelber, Carissa M Baker-Smith, Douglas Blowey,
-Aaron E Carroll, Stephen R Daniels, Sarah D de Ferranti, et al. 2017.
+Flynn, Joseph T, David C Kaelber, Carissa M Baker-Smith, et al. 2017.
 “Clinical Practice Guideline for Screening and Management of High Blood
 Pressure in Children and Adolescents.” *Pediatrics* 140 (3).
 
@@ -561,11 +587,9 @@ Gemelli, M, R Manganaro, C Mamí, and F De Luca. 1990. “Longitudinal
 Study of Blood Pressure During the 1st Year of Life.” *European Journal
 of Pediatrics* 149 (5): 318–20. <https://doi.org/10.1007/BF02171556>.
 
-Lo, Joan C, Alan Sinaiko, Malini Chandra, Matthew F Daley, Louise C
-Greenspan, Emily D Parker, Elyse O Kharbanda, et al. 2013.
-“Prehypertension and Hypertension in Community-Based Pediatric
-Practice.” *Pediatrics* 131 (2): e415–24.
-<https://doi.org/10.1542/peds.2012-1292>.
+Lo, Joan C, Alan Sinaiko, Malini Chandra, et al. 2013. “Prehypertension
+and Hypertension in Community-Based Pediatric Practice.” *Pediatrics*
+131 (2): e415–24. <https://doi.org/10.1542/peds.2012-1292>.
 
 Martin, Blake, Peter E DeWitt, David Albers, and Tellen D Bennett. 2022.
 “Development of a Pediatric Blood Pressure Percentile Tool for Clinical

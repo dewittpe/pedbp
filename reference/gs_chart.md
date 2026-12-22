@@ -87,6 +87,7 @@ expressed as percentile points on the 0 to 100 scale.
 ## Examples
 
 ``` r
+
 gs_chart("bmi_for_age", male = 0)
 
 gs_chart("bmi_for_age", male = 1)

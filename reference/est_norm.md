@@ -63,6 +63,7 @@ the quantiles are weighted equally.
 ## Examples
 
 ``` r
+
 # Example 1
 q <- c(-1.92, 0.1, 1.89) * 1.8 + 3.14
 p <- c(0.025, 0.50, 0.975)

@@ -28,12 +28,14 @@ version](https://img.shields.io/badge/R%3E%3D-3.5.0-6666ff.svg)](https://cran.r-
 If you use this package in your research please cite the package
 
 ``` r
+
 citation("pedbp", auto = TRUE)
 ```
 
 And the research letter:
 
 ``` r
+
 citation("pedbp")
 ```
 
@@ -43,8 +45,8 @@ citation("pedbp")
     ##   Martin B, DeWit PE, Albers D, Bennett TD (2022). "Development of a
     ##   Pediatric Blood Pressure Percentile Tool for Clinical Decision
     ##   Support." _JAMA Network Open_, *5*(10), e2236918-e2236918. ISSN
-    ##   2574-3805, doi:10.1001/jamanetworkopen.2022.36918
-    ##   <https://doi.org/10.1001/jamanetworkopen.2022.36918>,
+    ##   2574-3805. doi:10.1001/jamanetworkopen.2022.36918
+    ##   <https://doi.org/10.1001/jamanetworkopen.2022.36918>.
     ##   https://jamanetwork.com/journals/jamanetworkopen/articlepdf/2797401/martin_2022_ld_220236_1665075001.39453.pdf,
     ##   <https://doi.org/10.1001/jamanetworkopen.2022.36918>.
     ##
@@ -103,6 +105,7 @@ Example: A 28 month old female with a stature of 92 cm has a recorded
 blood pressure of 95/50. Find the percentiles.
 
 ``` r
+
 library(pedbp)
 p_bp(q_sbp = 95, q_dbp = 50, male = 0, age = 28, height = 92)
 ```
@@ -110,6 +113,7 @@ p_bp(q_sbp = 95, q_dbp = 50, male = 0, age = 28, height = 92)
 Selecting the source data is also possible
 
 ``` r
+
 p_bp(q_sbp = 95, q_dbp = 50, male = 0, age = 28, height = 92, source = "martin2022")  # Default
 p_bp(q_sbp = 95, q_dbp = 50, male = 0, age = 28, height = 92, source = "gemelli1990")
 p_bp(q_sbp = 95, q_dbp = 50, male = 0, age = 28, height = 92, source = "lo2013")
@@ -122,12 +126,14 @@ values for the 42nd percentile of 13 year (156 month) old males in the
 90th height percentile?
 
 ``` r
+
 q_bp(p_sbp = 0.42, p_dbp = 0.42, age = 156, male = 1, height_percentile = 90)
 ```
 
 More examples can be found in the vignette.
 
 ``` r
+
 vignette("bp-distributions", package = "pedbp")
 ```
 
@@ -137,6 +143,7 @@ Growth standards based on both CDC and WHO data are provided in this
 package. Read more in the vignette
 
 ``` r
+
 vignette(topic = "growth-standards", package = "pedbp")
 ```
 
@@ -146,6 +153,7 @@ Growth standards implemented in the package are: \* `bmi_for_age` \*
 `weight_for_length` \* `weight_for_height`
 
 ``` r
+
 # Example: what is the percentile for a BMI of 23 in a 14.5 year old male?
 p_bmi_for_age(q = 23, male = 1, age = 14.5*12, source = "CDC")
 ```
@@ -153,6 +161,7 @@ p_bmi_for_age(q = 23, male = 1, age = 14.5*12, source = "CDC")
     ## [1] 0.8502674
 
 ``` r
+
 p_bmi_for_age(q = 23, male = 1, age = 14.5*12, source = "WHO")
 ```
 
@@ -163,12 +172,14 @@ p_bmi_for_age(q = 23, male = 1, age = 14.5*12, source = "WHO")
 Install from CRAN:
 
 ``` r
+
 install.packages("pedbp")
 ```
 
 Install the developmental version:
 
 ``` r
+
 remotes::install_github("dewittpe/pedbp", dependencies = TRUE)
 ```
 
@@ -183,6 +194,7 @@ available. After installing the pedbp package and the suggested
 packages, you can run the app locally via
 
 ``` r
+
 shiny::runApp(system.file("shinyapps", "pedbp", package = "pedbp"))
 ```
 

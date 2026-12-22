@@ -1,6 +1,7 @@
 # Overview of Pediatric Blood Pressure Distributions
 
 ``` r
+
 library(pedbp)
 ```
 
@@ -85,6 +86,7 @@ What percentile for systolic and diastolic blood pressure is 100/60 for
 a 44 month old male with unknown height?
 
 ``` r
+
 p_bp(q_sbp = 100, q_dbp = 60, age = 44, male = 1)
 ## $sbp_p
 ## [1] 0.7700861
@@ -98,6 +100,7 @@ is Lo et al. (2013) since height was not specified. The same result
 could be found by explicitly using the `lo2013` source.
 
 ``` r
+
 p_bp(q_sbp = 100, q_dbp = 60, age = 44, male = 1, source = "lo2013")
 ## $sbp_p
 ## [1] 0.7700861
@@ -109,6 +112,7 @@ p_bp(q_sbp = 100, q_dbp = 60, age = 44, male = 1, source = "lo2013")
 Those percentiles would be modified if height was 103 cm:
 
 ``` r
+
 p_bp(q_sbp = 100, q_dbp = 60, age = 44, male = 1, height = 103)
 ## $sbp_p
 ## [1] 0.7434636
@@ -127,6 +131,7 @@ If you don’t have the height, but you do have the height percentiles you
 can use that instead:
 
 ``` r
+
 p_height_for_age(103, male = 1, age = 44)
 ## [1] 0.795653
 x <- p_bp(q_sbp = 100, q_dbp = 60, age = 44, male = 1, height_percentile = 80, source = "nhlbi")
@@ -142,6 +147,7 @@ A plotting method to show where the observed blood pressures are on the
 distribution function is also provided.
 
 ``` r
+
 bp_cdf(sbp = 100, dbp = 60, age = 44, male = 1, height_percentile = 80, source = "nhlbi")
 ```
 
@@ -151,6 +157,7 @@ Vectors of blood pressures can be used as well. `NA` values will return
 `NA`.
 
 ``` r
+
 bps <-
   p_bp(
          q_sbp  = c(100, NA, 90)
@@ -170,6 +177,7 @@ If you want to know which data source was used in computing each of the
 percentile estimates you can look at the `bp_params` attribute:
 
 ``` r
+
 attr(bps, "bp_params")
 ##   source male age sbp_mean sbp_sd dbp_mean dbp_sd height_percentile
 ## 1 lo2013    1  36     93.2    9.2     55.1    8.1                NA
@@ -197,6 +205,7 @@ If you have a percentile value and want to know the associated systolic
 and diastolic blood pressures:
 
 ``` r
+
 q_bp(
        p_sbp = c(0.701, NA, 0.36)
      , p_dbp = c(0.85, 0.99, 0.50)
@@ -217,6 +226,7 @@ the arguments. These methods expected each argument to be length 1 or
 all the same length.
 
 ``` r
+
 eg_data <- read.csv(system.file("example_data", "for_batch.csv", package = "pedbp"))
 eg_data
 ##           pid age_months male height..cm. sbp..mmHg. dbp..mmHg.
@@ -260,6 +270,7 @@ str(bp_percentiles)
 Going from percentiles back to quantiles:
 
 ``` r
+
 q_bp(
        p_sbp  = bp_percentiles$sbp_p
      , p_dbp  = bp_percentiles$dbp_p
@@ -279,6 +290,7 @@ q_bp(
 Percentiles over age:
 
 ``` r
+
 bp_chart()
 ```
 
@@ -288,6 +300,7 @@ The percentiles curves for a males in the 75th height percentile based
 on the Flynn et al. (2017) data:
 
 ``` r
+
 bp_chart(male = 1, height_percentile = 75, source = "flynn2017")
 ```
 
@@ -301,8 +314,7 @@ Guidelines for Cardiovascular Health and Risk Reduction in Children and
 Adolescents: Summary Report.” *Pediatrics* 128 (Supplement_5): S213–56.
 <https://doi.org/10.1542/peds.2009-2107C>.
 
-Flynn, Joseph T, David C Kaelber, Carissa M Baker-Smith, Douglas Blowey,
-Aaron E Carroll, Stephen R Daniels, Sarah D de Ferranti, et al. 2017.
+Flynn, Joseph T, David C Kaelber, Carissa M Baker-Smith, et al. 2017.
 “Clinical Practice Guideline for Screening and Management of High Blood
 Pressure in Children and Adolescents.” *Pediatrics* 140 (3).
 
@@ -310,11 +322,9 @@ Gemelli, M, R Manganaro, C Mamí, and F De Luca. 1990. “Longitudinal
 Study of Blood Pressure During the 1st Year of Life.” *European Journal
 of Pediatrics* 149 (5): 318–20. <https://doi.org/10.1007/BF02171556>.
 
-Lo, Joan C, Alan Sinaiko, Malini Chandra, Matthew F Daley, Louise C
-Greenspan, Emily D Parker, Elyse O Kharbanda, et al. 2013.
-“Prehypertension and Hypertension in Community-Based Pediatric
-Practice.” *Pediatrics* 131 (2): e415–24.
-<https://doi.org/10.1542/peds.2012-1292>.
+Lo, Joan C, Alan Sinaiko, Malini Chandra, et al. 2013. “Prehypertension
+and Hypertension in Community-Based Pediatric Practice.” *Pediatrics*
+131 (2): e415–24. <https://doi.org/10.1542/peds.2012-1292>.
 
 Martin, Blake, Peter E DeWitt, Halden F Scott, Sarah Parker, and Tellen
 D Bennett. 2022. “Machine Learning Approach to Predicting Absence of

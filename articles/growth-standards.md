@@ -1,6 +1,7 @@
 # Overview of Growth Standards
 
 ``` r
+
 library(pedbp)
 ```
 
@@ -30,22 +31,26 @@ methods are provided for each.
 ## Method - LMS
 
 All methods use the published LMS parameters to define z-scores,
-percentiles, and quantiles for skewed distributions. L is a $\lambda$
-parameter, the Box-Cox transformation power; $M$ the median value, and
-$S$ a generalized coefficient of variation. For a given percentile or
-z-score, the corresponding physical measurement, $X,$ is defined as
+percentiles, and quantiles for skewed distributions. L is a $`\lambda`$
+parameter, the Box-Cox transformation power; $`M`$ the median value, and
+$`S`$ a generalized coefficient of variation. For a given percentile or
+z-score, the corresponding physical measurement, $`X,`$ is defined as
 
-$$X = \begin{cases}
-{M(1 + \lambda SZ)^{\frac{1}{\lambda}}} & {\lambda \neq 0} \\
-{M\exp(SZ)} & {\lambda = 0.}
-\end{cases}$$
+``` math
+X = \begin{cases}
+   M \left(1 + \lambda S Z \right)^{\frac{1}{\lambda}} & \lambda \neq 0 \\
+   M \exp\left( S Z \right) & \lambda = 0.
+\end{cases}
+```
 
-From this we can get the z-score for a given measurement $X:$
+From this we can get the z-score for a given measurement $`X:`$
 
-$$Z = \begin{cases}
-\frac{\left( \frac{X}{M} \right)^{\lambda} - 1}{\lambda S} & {\lambda \neq 0} \\
-\frac{\log\left( \frac{X}{M} \right)}{S} & {\lambda = 0.}
-\end{cases}$$
+``` math
+ Z = \begin{cases}
+  \frac{\left(\frac{X}{M}\right)^{\lambda} - 1}{\lambda S} & \lambda \neq 0 \\
+  \frac{\log\left(\frac{X}{M}\right) }{ S } & \lambda = 0.
+  \end{cases}
+```
 
 Percentiles are determined using the standard normal distribution of
 z-scores.
@@ -79,6 +84,7 @@ An easy way to visualize the BMI distribution is to use the growth
 standard chart
 
 ``` r
+
 gs_chart(metric = "bmi_for_age", male = 1, source = "CDC") +
   ggplot2::geom_point(x = 13 * 12, y = 21, inherit.aes = FALSE)
 ```
@@ -88,6 +94,7 @@ gs_chart(metric = "bmi_for_age", male = 1, source = "CDC") +
 and a cumulative distribution function
 
 ``` r
+
 gs_cdf(metric = "bmi_for_age", male = 1, age = 13*12) +
    ggplot2::geom_point(x = 21, y = p_bmi_for_age(21, male = 1, age = 13*12))
 ```
@@ -97,6 +104,7 @@ gs_cdf(metric = "bmi_for_age", male = 1, age = 13*12) +
 You can also easily get the z-score instead of the distribution value.
 
 ``` r
+
 z_bmi_for_age(q = 21, male = 1, age = 13*12)
 ## [1] 0.8439234
 ```
@@ -104,6 +112,7 @@ z_bmi_for_age(q = 21, male = 1, age = 13*12)
 Find the median BMI quantile for a 48 month old female is:
 
 ``` r
+
 q_bmi_for_age(p = 0.5, male = 0, age = 48) # default is CDC
 ## [1] 15.32168
 q_bmi_for_age(p = 0.5, male = 0, age = 48, source = c("CDC", "WHO"))

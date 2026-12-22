@@ -115,10 +115,11 @@ expressed as percentile points on the 0 to 100 scale.
 ## Examples
 
 ``` r
+
 # find the 80th quantile for 56 month old females;
 # note - slight difference between CDC and WHO.
 q_weight_for_age(p = 0.80, age = 56, male = 0, source = c("CDC", "WHO"))
-#> [1] 19.38674 19.84028
+#> [1] 19.38674 19.84733
 
 # the percentiles for 42 kg 13 year old males:
 p_weight_for_age(q = 42, age = 13 * 12, male = 0, source = "CDC")

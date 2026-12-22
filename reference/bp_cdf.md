@@ -83,6 +83,7 @@ and horizontal lines highlight the percentile for the given inputs.
 ## Examples
 
 ``` r
+
 # Explicity defining the inputs
 bp_cdf(age = 96, male = 1, sbp = 103, dbp = 55)
 

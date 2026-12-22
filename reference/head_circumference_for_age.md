@@ -115,6 +115,7 @@ expressed as percentile points on the 0 to 100 scale.
 ## Examples
 
 ``` r
+
 # The median head circumfernce for a two-year-old female:
 q_head_circumference_for_age(p = 0.5, male = 0, age = 24, source = "CDC")
 #> [1] 47.40516
@@ -133,5 +134,5 @@ qnorm(p)
 # WHO not yet implimented
 tryCatch(q_head_circumference_for_age(0.5, male = 0, age = 24, source = "WHO"),
          error = function(e) e)
-#> [1] 47.1799
+#> [1] 47.1845
 ```

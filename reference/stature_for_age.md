@@ -139,6 +139,7 @@ expressed as percentile points on the 0 to 100 scale.
 ## Examples
 
 ``` r
+
 # Find the first quartile height for a 66 month old female.
 # The quantile based on CDC data is slightly less than the quantile based on
 # the data from the WHO

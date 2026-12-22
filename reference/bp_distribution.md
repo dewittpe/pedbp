@@ -184,6 +184,7 @@ plotting cumulative distribution functions for the blood pressures.
 ## Examples
 
 ``` r
+
 x <- p_bp(q_sbp = 100, q_dbp = 60, age = 8, male = 0)
 x
 #> $sbp_p
