@@ -1,3 +1,9 @@
+# pedbp 2.1.1
+
+## Bug Fixes
+* Fix growth-standard z/p functions return a value instead of NA when age or
+  length/height is NA (#27)
+
 # pedbp 2.1.0
 
 ## Bug Fixes

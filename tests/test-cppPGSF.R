@@ -415,7 +415,8 @@ stopifnot(
   isTRUE(
     all.equal(
       pedbp:::cppPGSF(metric = "bmi_for_age", source = c("CDC", "WHO"), male = 0, x = 56, qp = 15, type = "distribution"),
-      c(0.4390000, 0.4294214),
+      # WHO age 56 months rounds to the nearest day before selecting LMS.
+      c(0.4390000, 0.4294016),
       tol = 1e-7
     )
   )

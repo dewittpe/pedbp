@@ -40,8 +40,8 @@ citation("pedbp")
 ##   Martin B, DeWit PE, Albers D, Bennett TD (2022). "Development of a
 ##   Pediatric Blood Pressure Percentile Tool for Clinical Decision
 ##   Support." _JAMA Network Open_, *5*(10), e2236918-e2236918. ISSN
-##   2574-3805, doi:10.1001/jamanetworkopen.2022.36918
-##   <https://doi.org/10.1001/jamanetworkopen.2022.36918>,
+##   2574-3805. doi:10.1001/jamanetworkopen.2022.36918
+##   <https://doi.org/10.1001/jamanetworkopen.2022.36918>.
 ##   https://jamanetwork.com/journals/jamanetworkopen/articlepdf/2797401/martin_2022_ld_220236_1665075001.39453.pdf,
 ##   <https://doi.org/10.1001/jamanetworkopen.2022.36918>.
 ## 

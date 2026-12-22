@@ -31,6 +31,11 @@ Useful links:
 \author{
 \strong{Maintainer}: Peter DeWitt \email{peter.dewitt@cuanschutz.edu} (\href{https://orcid.org/0000-0002-6391-0795}{ORCID})
 
+Authors:
+\itemize{
+  \item Peter DeWitt \email{peter.dewitt@cuanschutz.edu} (\href{https://orcid.org/0000-0002-6391-0795}{ORCID})
+}
+
 Other contributors:
 \itemize{
   \item Blake Martin \email{blake.martin@childrenscolorado.org} (\href{https://orcid.org/0000-0001-5683-8310}{ORCID}) [contributor]

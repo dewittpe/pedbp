@@ -34,6 +34,12 @@ double cppPGSF1(std::string metric, std::string source, int male, double x, doub
     Rcpp::stop("male needs to be a 0 or 1");
   }
 
+  // A missing lookup input otherwise falls through every comparison in the
+  // binary search and selects the first LMS row.
+  if (ISNAN(x) || ISNAN(qp)) {
+    return NA_REAL;
+  }
+
   if (metric == "bmi_for_age") {
     if (source == "WHO") {
       if (male == 1) {
@@ -154,6 +160,14 @@ double cppPGSF1(std::string metric, std::string source, int male, double x, doub
   int left=0, right = LUT.n_rows - 1, mid;
   unsigned int i = 0;
 
+  // The WHO 0-5 year tables are indexed by whole days. In particular,
+  // 24 months is 730.5 days and must select day 731 rather than day 730.
+  // WHO ages from 61 months onward use monthly reference tables.
+  if (source == "WHO" && metric.find("_for_age") != std::string::npos &&
+      x >= 0.0 && x < 61.0) {
+    x = std::floor(x * 30.4375 + 0.5) / 30.4375;
+  }
+
   if (x < min(LUT.col(0))) {
     Rf_warning("age/stature below lower limit");
     return R_NaN;
@@ -203,6 +217,17 @@ double cppPGSF1(std::string metric, std::string source, int male, double x, doub
   l = LUT.col(1)(left);
   m = LUT.col(2)(left);
   s = LUT.col(3)(left);
+
+  // WHO weight-for-stature tables have 0.1 cm spacing. Interpolate the LMS
+  // parameters for measurements between rows; keep CDC's existing step lookup.
+  if (source == "WHO" &&
+      (metric == "weight_for_length" || metric == "weight_for_height") &&
+      left + 1 < static_cast<int>(LUT.n_rows) && x > LUT(left, 0)) {
+    double fraction = (x - LUT(left, 0)) / (LUT(left + 1, 0) - LUT(left, 0));
+    l += fraction * (LUT(left + 1, 1) - l);
+    m += fraction * (LUT(left + 1, 2) - m);
+    s += fraction * (LUT(left + 1, 3) - s);
+  }
 
   //Rcpp::Rcout << "LUT.col(0)(left)" << LUT.col(0)(left) << "\n";
   //Rcpp::Rcout << "LUT.col(1)(left)" << LUT.col(1)(left) << "\n";
