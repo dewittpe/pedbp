@@ -38,15 +38,14 @@ monitor growth for children age 2 years and older in the U.S.
 }
 
 \section{Lookup method}{
-
-Missing age, length, height, quantile, or probability inputs return \code{NA}.
-For WHO age-based standards through 60 months, age is converted to days and
-rounded to the nearest whole day (halves up) before selecting LMS parameters.
-WHO weight-for-length and weight-for-height LMS parameters are linearly
-interpolated between adjacent 0.1 cm rows. Other lookups use the row at or
-immediately below the supplied age or stature. The standard scores use the
-ordinary LMS formula, including beyond \eqn{\pm 3} SD; WHO Anthro uses a
-restricted formula in those tails.
+ Missing age, length, height, quantile, or probability
+inputs return \code{NA}. For WHO age-based standards through 60 months, age
+is converted to days and rounded to the nearest whole day (halves up) before
+selecting LMS parameters. WHO weight-for-length and weight-for-height LMS
+parameters are linearly interpolated between adjacent 0.1 cm rows. Other
+lookups use the row at or immediately below the supplied age or stature.
+The standard scores use the ordinary LMS formula, including beyond
+\eqn{\pm 3} SD; WHO Anthro uses a restricted formula in those tails.
 }
 
 \section{Notation}{

@@ -99,7 +99,8 @@ $(PKG_NAME)_$(PKG_VERSION).tar.gz: .install_dev_deps.Rout .document.Rout $(VIGNE
 	  -e "missing <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]" \
 	  -e "if (length(missing)) install.packages(missing)" \
 	  -e "pak::local_install_dev_deps(root = '$(PKG_ROOT)')" \
-	  > $@ 2>&1
+	  > install_dev_deps.Rout 2>&1
+	mv install_dev_deps.Rout $@
 
 .document.Rout: $(SRC) $(RFILES) $(DATATARGETS) $(PKG_ROOT)/DESCRIPTION $(PKG_ROOT)/README.md | .install_dev_deps.Rout
 	$(RSCRIPT) --quiet -e "options(warn = 2)" \
